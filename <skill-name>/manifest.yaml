@@ -1,0 +1,16 @@
+id: <skill-name>
+name: <Skill Name>
+version: 1.0.0
+description: Short description of the skill.
+owner: OutSystemsExperts
+tags:
+  - example
+  - reusable
+inputs:
+  - describe the inputs
+outputs:
+  - describe the outputs
+tools:
+  - read
+  - search
+  - compare
