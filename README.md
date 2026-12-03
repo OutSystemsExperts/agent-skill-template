@@ -10,7 +10,7 @@ Use this template to create a new skill with a consistent structure, metadata, e
 
 1. Click **Use this template** in GitHub.
 2. Create a new repository from it.
-3. Rename the skill folder under `skills/`.
+3. Rename the `<skill-name>` folder.
 4. Update the skill instructions in `agent.md`.
 5. Update the metadata in `manifest.yaml`.
 6. Add examples, references, and tests.
