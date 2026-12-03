@@ -1,0 +1,4 @@
+# made-up settings, not real
+environment = https://northwind-dev.outsystems.app/Portal
+api_key = "EXAMPLE-not-a-real-key-0001"
+database server: 10.20.30.40
