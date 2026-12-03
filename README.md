@@ -18,7 +18,7 @@ Use this template to create a new skill with a consistent structure, metadata, e
 
 ## Standard rule
 
-All approved skills must be stored in the central OutSystemsExperts GitHub repository.
+All approved skills must be stored in the central OutSystemsExperts GitHub organization.
 
 ## Folder layout
 
