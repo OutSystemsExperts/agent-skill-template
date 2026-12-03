@@ -94,6 +94,6 @@ Tell the person, in plain words:
 - every `WARN` the check printed;
 - every choice from your list in step 5, so the person can correct it;
 - what you did not test. You have not run the skill in Claude Desktop;
-- what they do next: install the zip in Claude Desktop, start a new session, ask for the task without naming the skill, and write in the README what happened. Then ask for a review and create the skill's record in PS Forge, the Professional Services list of approved skills.
+- what they do next: install the zip in Claude Desktop, start a new session, ask for the task without naming the skill, and write in the README what happened. Then create the skill's record in PS Forge, the Professional Services list of approved skills, with the type Agentic Skill. The record stays Pending Approval until someone approves it there. That approval is the review.
 
 Stop here. Do not commit, push or publish unless the person asks.
