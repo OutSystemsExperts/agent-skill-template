@@ -1,30 +1,68 @@
-# Agent Skill Template
+# PS skill template
 
-This repository is the starting point for creating reusable agent skills for the OutSystemsExperts organization.
+A starting point for a skill repository in the OutSystemsExperts organization. One repository is one plugin, and it builds one zip that installs in Claude Desktop.
 
-## Purpose
+It ships with one working skill, `check-before-you-share`, so you can see every part in use: a `SKILL.md`, a script, a reference file, an example and a safety question.
 
-Use this template to create a new skill with a consistent structure, metadata, examples, references, and review notes.
+## Start a new skill
 
-## How to use this template
+1. In GitHub, choose **Use this template** and create your repository. Use a kebab-case name, for example `odc-release-notes`.
+2. In `.claude-plugin/plugin.json`, set `name` to the repository name, and write your own `description`.
+3. Rename `skills/check-before-you-share/` to your skill's name, and replace its content. The folder name and the `name` in `SKILL.md` must be the same.
+4. Point your agent at `AGENT-CHECKLIST.md` and ask it to build the skill.
+5. Check the repository: `python check_skill.py`. Fix every line that starts with `FAIL`, and read every `WARN`.
+6. Build the zip: `python build_zip.py`. It runs the check first, and writes `dist/<plugin name>.zip` only when no rule fails.
+7. Install it in Claude Desktop and try it (below).
+8. Replace this README with your own: what the skill does, its status, its owner, and where it was tried.
 
-1. Click **Use this template** in GitHub.
-2. Create a new repository from it.
-3. Rename the `<skill-name>` folder.
-4. Update the skill instructions in `agent.md`.
-5. Update the metadata in `manifest.yaml`.
-6. Add examples, references, and tests.
-7. Open a pull request in the central OutSystemsExperts repository.
+## Layout
 
-## Standard rule
+```
+.claude-plugin/plugin.json     plugin name, version and description
+skills/<skill-name>/
+    SKILL.md                   what the agent reads
+    scripts/                   steps that must give the same result every time
+    references/                detail the agent reads only when it needs it
+    examples/                  made-up input and the expected result
+AGENT-CHECKLIST.md             rules for the agent that builds the skill
+check_skill.py                 checks the repository against the checklist
+build_zip.py                   runs the check, then builds the zip
+tests/                         tests for maintainers; not in the zip
+README.md                      for people; not in the zip
+```
 
-All approved skills must be stored in the central OutSystemsExperts GitHub organization.
+A repository can hold several skills that belong together. Add one folder per skill under `skills/`.
 
-## Folder layout
+## Install in Claude Desktop
 
-- `agent.md` — main skill instructions
-- `manifest.yaml` — skill metadata
-- `examples/` — sample inputs and outputs
-- `references/` — supporting docs for complex skills
-- `tests/` — checks or validation notes
-- `changelog.md` — version history
+1. Open **Settings**, then **Customize**, **Plugins**, **+ Add**, **Upload local plugin**.
+2. Choose `dist/<plugin name>.zip` and press **Upload**. Claude warns that the plugin may run code; continue only for a source you trust.
+3. Start a new session. A session that was already open does not see the upload.
+
+## One skill without a plugin
+
+If you share one skill only, you can build a simpler zip:
+
+```
+python build_zip.py --skill <skill-name>
+```
+
+It writes `dist/<skill-name>-skill.zip`, with `SKILL.md` at the top and no `plugin.json`. It uploads on the same page. Claude Desktop names it after the skill and sets its version itself, so use the plugin zip when you want to set the version or ship several skills.
+
+## What the check covers
+
+`check_skill.py` checks rules 1 to 6, 9, 10, 12, 13 and 15 of the checklist, and warns on rules 7, 8 and 14. `build_zip.py` checks rules 16 to 19. Rules 11, 20 and 21 need a person. A pass means the layout is right; it does not mean the skill works. Try it in Claude Desktop.
+
+To update: raise `version` in `plugin.json`, build again, upload, press **Replace**, and start a new session.
+
+## Run the tests
+
+```
+python -m unittest discover tests
+```
+
+## Status of this template
+
+- **Status:** In Development. Version `0.1.0`.
+- **Owner:** Professional Services.
+- **Tried on:** the tests ran on macOS with Python 3.12. On a Windows 11 virtual machine on 3 December 2026, the check, the 18 tests and both zip builds passed, and both zips were installed in Claude Desktop, where the example skill ran. Not yet tried: the company's Claude Desktop.

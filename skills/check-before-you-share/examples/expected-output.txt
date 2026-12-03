@@ -1,0 +1,7 @@
+HITS: 5
+readme.txt:2  client-name  Northwind Example Bank
+readme.txt:3  email  maria.silva@northwind-bank.example
+notes/settings.txt:2  tenant  northwind-dev.outsystems.app
+notes/settings.txt:3  secret  api_key = "EXAM****
+notes/settings.txt:4  ip-address  10.20.30.40
+SKIPPED: 0
