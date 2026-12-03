@@ -11,7 +11,7 @@ Last updated: 2026-12-03. Follow every rule. Each one comes from a problem we sa
 ## SKILL.md
 
 4. The front matter has `name` and `description`, and nothing else.
-5. The description says what the skill does, then "Use when..." with words people really type, then where to go instead. The main use comes first.
+5. The description says what the skill does, then "Use when..." with words people really type, then where to go instead, if another skill or task could be confused with it. The main use comes first.
 6. The body is under about 500 lines. Longer detail is in `references/`, and each reference file is linked from `SKILL.md`.
 7. There is nothing for maintainers in `SKILL.md`: no test instructions, no release steps. Those go in `README.md`.
 8. Any step that publishes, deploys, deletes, overwrites or grants access asks the person for a clear yes first.
