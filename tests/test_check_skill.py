@@ -80,7 +80,7 @@ class CheckSkillTest(unittest.TestCase):
         self.assertIn("13", self.failed_rules())
 
     def test_version_format(self):
-        self.edit(".claude-plugin/plugin.json", '"0.1.0"', '"one"')
+        self.edit(".claude-plugin/plugin.json", '"0.1.1"', '"one"')
         self.assertIn("15", self.failed_rules())
 
     def test_build_refuses_when_a_rule_fails(self):

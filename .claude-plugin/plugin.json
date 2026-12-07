@@ -1,5 +1,5 @@
 {
   "name": "agent-skill-template",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Template for a PS skill repository, with one working example skill: check-before-you-share."
 }
