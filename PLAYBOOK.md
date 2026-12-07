@@ -33,7 +33,7 @@ If the answer to question 1 needs "and" to join two different jobs, propose two 
 ## Step 3: Set up the plugin
 
 - In `.claude-plugin/plugin.json`, set `name` to the repository's name. That is this folder's name, unless the person says the repository is called something else. Write one sentence about the skill in `description`.
-- Leave `version` at `0.1.0` for the first build. Raise it before every later build.
+- Set `version` to `0.1.0` for the first build. Raise it before every later build.
 - Rename `skills/check-before-you-share/` to `skills/<skill-name>/`.
 - Delete the example's content from that folder: every file and subfolder under `scripts`, `references` and `examples`. Then delete each of those three folders that your skill will not use.
 - Leave the example's `SKILL.md` where it is. You replace its whole content in step 4.
