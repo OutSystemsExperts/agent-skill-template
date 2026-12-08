@@ -27,7 +27,7 @@ If the answer to question 1 needs "and" to join two different jobs, propose two 
 ## Step 2: Name it
 
 - Choose a kebab-case name that says what the skill does. Start it with `o11-` or `odc-` when it works for one platform only. Use no prefix when it works for both.
-- The skill's name may be the same as the repository's name. That is normal for a repository with one skill.
+- The repository's name is the skill's name with `-skill` at the end: the skill `odc-release-notes` lives in the repository `odc-release-notes-skill`. The suffix marks skill repositories in the organization. If this folder's name does not end in `-skill`, tell the person.
 - Tell the person the name and continue unless they object.
 
 ## Step 3: Set up the plugin
