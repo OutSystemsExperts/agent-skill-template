@@ -6,9 +6,9 @@ It ships with one working skill, `check-before-you-share`, so you can see every 
 
 ## Start a new skill
 
-1. In GitHub, choose **Use this template** and create your repository. Use a kebab-case name, for example `odc-release-notes`.
+1. In GitHub, choose **Use this template** and create your repository. Use a kebab-case name that ends in `-skill`, for example `odc-release-notes-skill`. The suffix marks skill repositories in the organization.
 2. In `.claude-plugin/plugin.json`, set `name` to the repository name, and write your own `description`.
-3. Rename `skills/check-before-you-share/` to your skill's name, and replace its content. The folder name and the `name` in `SKILL.md` must be the same.
+3. Rename `skills/check-before-you-share/` to your skill's name, without the `-skill` suffix (`odc-release-notes`), and replace its content. The folder name and the `name` in `SKILL.md` must be the same.
 4. Give your agent `PLAYBOOK.md` and ask it to build the skill with you. It follows the rules in `AGENT-CHECKLIST.md`.
 5. Check the repository: `python check_skill.py`. Fix every line that starts with `FAIL`, and read every `WARN`.
 6. Build the zip: `python build_zip.py`. It runs the check first, and writes `dist/<plugin name>.zip` only when no rule fails.
